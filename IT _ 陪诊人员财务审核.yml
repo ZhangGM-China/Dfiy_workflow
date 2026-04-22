@@ -1,0 +1,379 @@
+app:
+  description: 陪诊人员早到、迟到、超时自动审核
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: IT / 陪诊人员财务审核
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/minimax:0.0.14@38f89e65d3575f79514dfee49b93f858e8fb9301665a36aeffe800a248a48717
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1775031950818-source-1775035862979-target
+      source: '1775031950818'
+      sourceHandle: source
+      target: '1775035862979'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1775035862979-source-1775093472518-target
+      source: '1775035862979'
+      sourceHandle: source
+      target: '1775093472518'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1775093472518-source-1775098773299-target
+      source: '1775093472518'
+      sourceHandle: source
+      target: '1775098773299'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1775098773299-source-1775036084380-target
+      source: '1775098773299'
+      sourceHandle: source
+      target: '1775036084380'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 到院打卡照片
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: arrivalPhoto
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 离院打卡照片
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: departurePhoto
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 陪诊确认短信
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: confirmationSMS
+      height: 161
+      id: '1775031950818'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - file:
+            - '1775031950818'
+            - arrivalPhoto
+            id: key-value-110
+            key: arrivalPhoto
+            type: file
+            value: ''
+          - file:
+            - '1775031950818'
+            - departurePhoto
+            id: key-value-140
+            key: departurePhoto
+            type: file
+            value: ''
+          - file:
+            - '1775031950818'
+            - confirmationSMS
+            id: key-value-767
+            key: confirmationSMS
+            type: file
+            value: ''
+          - id: key-value-846
+            key: arrivalPhoto
+            type: text
+            value: ''
+          type: form-data
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: true
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: http://192.168.31.20:5000/ocr
+        variables: []
+      height: 139
+      id: '1775035862979'
+      position:
+        x: 342
+        y: 24
+      positionAbsolute:
+        x: 342
+        y: 24
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1775098773299'
+          - text
+          value_type: string
+          variable: result
+        selected: false
+        title: 输出
+        type: end
+      height: 89
+      id: '1775036084380'
+      position:
+        x: 1368
+        y: 49
+      positionAbsolute:
+        x: 1368
+        y: 49
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(ocr_text: str) -> dict:\n    text\
+          \ = str(ocr_text) if ocr_text else \"\"\n    \n    # 脱去 SON 外壳\n    try:\n\
+          \        data = json.loads(text)\n        if isinstance(data, dict) and\
+          \ \"markdown\" in data:\n            text = data[\"markdown\"]\n    except\
+          \ Exception:\n        pass # 不是JSON 按原样纯文本处理\n\n    # 清洗 HTML 表格标签\n   \
+          \ text = re.sub(r'</td>\\s*<td[^>]*>', ' | ', text)\n    text = re.sub(r'</tr>',\
+          \ '\\n', text)\n    text = re.sub(r'<[^>]+>', '', text)\n    \n    # 压缩空白符\n\
+          \    text = re.sub(r'[ \\t]+', ' ', text)\n    text = re.sub(r'\\n+', '\\\
+          n', text)\n    \n    return {\n        \"cleaned_text\": text.strip()\n\
+          \    }"
+        code_language: python3
+        outputs:
+          cleaned_text:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1775035862979'
+          - body
+          value_type: string
+          variable: ocr_text
+      height: 52
+      id: '1775093472518'
+      position:
+        x: 684
+        y: 68
+      positionAbsolute:
+        x: 684
+        y: 68
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: minimax-m2.7-highspeed
+          provider: langgenius/minimax/minimax
+        prompt_template:
+        - id: c32c0515-1a2e-410a-b824-402eedc0cd3f
+          role: system
+          text: "# Role\n你的任务是从陪诊人员上传的凭证截图（经过 OCR 转换后的文本）中，精准提取履约核销所需的关键信息。\n\n# Task\n\
+            OCR 转换后的文本中会包含三个部分的文本：arrivalPhoto, departurePhoto, confirmationSMS，请严格按照以下规则提取对应字段。如遇文本中未体现的信息，对应字段必须严格输出\
+            \ null，切勿自行推测或捏造。\n\n1. 【从 arrivalPhoto (到院打卡照片) 提取】：\n   - 实际到院时间：提取打卡照片上的精准日期和时间（格式标准化为\
+            \ \"YYYY-MM-DD HH:mm\"，如 \"2026-03-05 07:30\"）。\n   - 到院打卡地点：提取打卡照片上显示的详细定位地址（如\
+            \ \"上海市静安区·复旦大学附属华山医院\"）。\n   - 到院打卡经纬度：查找是否带有坐标（经纬度）信息。若无，返回 null。\n\n\
+            2. 【从 departurePhoto (离院打卡照片) 提取】：\n   - 实际离院时间：提取打卡照片上的精准日期和时间（格式标准化为\
+            \ \"YYYY-MM-DD HH:mm\"）。\n   - 离院打卡地点：提取打卡照片上显示的详细定位地址。\n   - 离院打卡经纬度：查找是否带有坐标（经纬度）信息。若无，返回\
+            \ null。\n\n3. 【从 confirmationSMS (陪诊短信沟通截图) 提取】：\n   - 约定服务时间：提取短信中明确告知客户的“到院时间”（如\
+            \ \"08:00\"）。\n   - 医院名：提取短信中指定的看诊医院全称。\n   - 看诊科室：提取短信中提及的具体看诊科室。\n \
+            \  - 医院地址：提取短信中发送给客户的医院详细地址。\n\n# 输出格式 (JSON Schema)\n请仅输出纯净的 JSON 字符串，不要包含任何多余的解释性文字或\
+            \ Markdown 代码块标记（如 ```json）。你的输出必须严格符合以下JSON要求：\n\n{\n  \"type\": \"object\"\
+            ,\n  \"properties\": {\n    \"actual_arrival_time\": {\n      \"type\"\
+            : \"string\",\n      \"description\": \"实际到院时间，即陪诊人员到院打卡图片（arrivalPhoto）上的打卡时间，格式标准化为\
+            \ YYYY-MM-DD HH:mm\"\n    },\n    \"arrival_location\": {\n      \"type\"\
+            : \"string\",\n      \"description\": \"到院打卡地点，即陪诊人员到院打卡图片（arrivalPhoto）上的打卡地址\"\
+            \n    },\n    \"arrival_coordinates\": {\n      \"type\": [\"string\"\
+            , \"null\"],\n      \"description\": \"到院打卡经纬度，即陪诊人员到院打卡图片（arrivalPhoto）上的经纬度。若文本中没有经纬度信息，严格返回\
+            \ null\"\n    },\n    \"actual_departure_time\": {\n      \"type\": \"\
+            string\",\n      \"description\": \"实际离院时间，即陪诊人员离院打卡图片（departurePhoto）上的打卡时间，格式标准化为\
+            \ YYYY-MM-DD HH:mm\"\n    },\n    \"departure_location\": {\n      \"\
+            type\": \"string\",\n      \"description\": \"离院打卡地点，即陪诊人员离院打卡图片（departurePhoto）上的打卡地址\"\
+            \n    },\n    \"departure_coordinates\": {\n      \"type\": [\"string\"\
+            , \"null\"],\n      \"description\": \"离院打卡经纬度，即陪诊人员离院打卡图片（departurePhoto）上的经纬度。若文本中没有经纬度信息，严格返回\
+            \ null\"\n    },\n    \"agreed_service_time\": {\n      \"type\": \"string\"\
+            ,\n      \"description\": \"约定服务时间，即陪诊人员通过短信（confirmationSMS）和客户约定的到院时间，例如：08:00\"\
+            \n    },\n    \"hospital_name\": {\n      \"type\": \"string\",\n    \
+            \  \"description\": \"医院，即陪诊人员通过短信（confirmationSMS）和客户确定的看诊医院名称\"\n  \
+            \  },\n    \"department\": {\n      \"type\": \"string\",\n      \"description\"\
+            : \"看诊科室，即陪诊人员通过短信（confirmationSMS）和客户确定的看诊科室\"\n    },\n    \"hospital_address\"\
+            : {\n      \"type\": \"string\",\n      \"description\": \"医院地址，即陪诊人员通过短信（confirmationSMS）和客户确定的医院详细地址\"\
+            \n    }\n  },\n  \"required\": [\n    \"actual_arrival_time\",\n    \"\
+            arrival_location\",\n    \"arrival_coordinates\",\n    \"actual_departure_time\"\
+            ,\n    \"departure_location\",\n    \"departure_coordinates\",\n    \"\
+            agreed_service_time\",\n    \"hospital_name\",\n    \"department\",\n\
+            \    \"hospital_address\"\n  ]\n}"
+        - id: bb50d97c-3f74-4c1b-ba1a-61de0c09ba04
+          role: user
+          text: '请对以下 OCR 文本进行信息提取：
+
+            ''''''
+
+            {{#1775093472518.cleaned_text#}}
+
+            '''''''
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1775098773299'
+      position:
+        x: 1027.4285714285713
+        y: 49
+      positionAbsolute:
+        x: 1027.4285714285713
+        y: 49
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 146.69999999999993
+      y: 393.55
+      zoom: 0.7
+  rag_pipeline_variables: []

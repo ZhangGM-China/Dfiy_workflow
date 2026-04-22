@@ -1,0 +1,705 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: IT / 招聘信息提取
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/minimax:0.0.14@38f89e65d3575f79514dfee49b93f858e8fb9301665a36aeffe800a248a48717
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1774928144783-source-1774845336399-target
+      source: '1774928144783'
+      sourceHandle: source
+      target: '1774845336399'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1774573292634-source-1776738891672-target
+      source: '1774573292634'
+      sourceHandle: source
+      target: '1776738891672'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: iteration
+      id: 1776738891672-source-1776738944555-target
+      source: '1776738891672'
+      sourceHandle: source
+      target: '1776738944555'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776738944555'
+        sourceType: iteration-start
+        targetType: http-request
+      id: 1776738944555start-source-1776739167207-target
+      source: 1776738944555start
+      sourceHandle: source
+      target: '1776739167207'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1776738944555-source-1776741701619-target
+      source: '1776738944555'
+      sourceHandle: source
+      target: '1776741701619'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1776741701619-source-1774928144783-target
+      source: '1776741701619'
+      sourceHandle: source
+      target: '1774928144783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 上传入职文件
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default:
+            id: d3230c4c-8cdc-463c-9a81-135ee6d0d5a4
+            isRemote: true
+            name: https://www.nhc.gov.cn/ewebeditor/uploadfile/2018/10/20181025183346942.pdf
+            progress: 100
+            size: 2440217
+            supportFileType: document
+            transferMethod: remote_url
+            type: application/pdf
+            uploadedId: a726900f-bde9-49f9-9125-97adab78d6dc
+            url: /files/a726900f-bde9-49f9-9125-97adab78d6dc/file-preview?timestamp=1776317517&nonce=e1f7220898497392b14eacce30fb0b29&sign=ZguRwBALEJZKORPx87y_eHBLcU5wm5cxl7IHMAIMYCU%3D
+          hint: ''
+          label: 招聘文件
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+      height: 109
+      id: '1774573292634'
+      position:
+        x: 0
+        y: 75
+      positionAbsolute:
+        x: 0
+        y: 75
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1774928144783'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 89
+      id: '1774845336399'
+      position:
+        x: 1963
+        y: 85
+      positionAbsolute:
+        x: 1963
+        y: 85
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: 当前服务集群负载较高，请稍后重试，感谢您的耐心等待。
+        error_strategy: default-value
+        model:
+          completion_params: {}
+          mode: chat
+          name: minimax-m2.7
+          provider: langgenius/minimax/minimax
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 879a5277-ba79-4f1c-8274-2af44507f93b
+          role: system
+          text: '# Role
+
+            你是一个专业的 HR 数据处理和信息抽取专家。你的任务是阅读用 ocr 识别出来的非结构化的员工信息（包含：入职申请书、简历或档案文本），精准地从中提取出关健的员工信息，并识别每页的材料名称，将其严格转换为指定格式的
+            JSON 数据。
+
+            # Rules
+
+            1. 严格遵循格式：输出必须是合法的 JSON 格式，不要包含任何额外的解释性文本、问候语或 Markdown 标记 (除了 JSON 代码块本身)，输出的JSON请注意可读性，合理换行。
+
+            2. 处理缺失数据：如果源文本中缺失某项信息，请将其对应的值设置为 ''null''(对于字符串 / 数字 / 对象)或 []''(对于数组)。切勿自行编造，但可以根据相关性数据进行合理推测（例如：已有合同开始时间、合同年限，可以推测出合同结束时间）。
+
+            3. 数组字段提取：对于教育经历、工作经历、证书、职务变动、绩效、奖惩和公司活动记录，尽可能提取文本中提及的所有记录，并按时间顺序（从早到晚或从晚到早均可，保持一致)
+            排列在数组中。
+
+            4. 注意文本可能存在 OCR 识别错别字，请根据常识进行合理修正，有些文本 (如姓名、岗位等) 可能多次出现，但是因为 ocr 识别错误，前后可能不一致，请根据情况合理取值。
+
+            5. 电子邮箱字段请不要从OCR识别的文本中取值，而是取拼接值，拼接规则如下：''{员工姓名的全拼}@hengyu-health.com''
+
+            6. 劳动合同信息的来源：若ocr中存在【劳动合同】的文件，则从【劳动合同】中提取，若不存在【劳动合同】，可以从【录用通知】这个文件中提取，【录用通知】中的【入职日期】字段就是【合同开始时间】；【合同年限】字段就是【合同期限】。
+
+            7. 员工简历上的年龄可能有误，可以根据员工的出生日期合理推测并修正。
+
+            8. 材料的页码的元素为''键名 page[页码]''，请识别每页对应的材料名称，例如：入职办理流程、离职证明、毕业证书等。'
+        - id: 17dd4cc3-faa6-4962-9a0e-b2061e8f3d23
+          role: user
+          text: '以下是经过清洗后的ocr档案文本：
+
+            ''''''
+
+            {{#1776741701619.cleaned_text#}}
+
+            '''''''
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              basicInfo:
+                description: 员工基础信息
+                properties:
+                  age:
+                    description: 员工年龄
+                    type: integer
+                  birthDate:
+                    description: 出生日期，格式：YYYY-MM-DD
+                    type: string
+                  contactAddress:
+                    description: 联系地址
+                    type: string
+                  department:
+                    description: 所属部门
+                    type: string
+                  email:
+                    description: 电子邮箱
+                    type: string
+                  emergencyContact:
+                    description: 紧急联系人信息
+                    properties:
+                      name:
+                        description: 紧急联系人姓名
+                        type: string
+                      phone:
+                        description: 紧急联系人电话
+                        type: string
+                      relation:
+                        description: 紧急联系人关系
+                        type: string
+                    type: object
+                  hireDate:
+                    description: 入职日期，格式：YYYY-MM-DD
+                    type: string
+                  idCardNo:
+                    description: 身份证号
+                    type: string
+                  name:
+                    description: 员工姓名
+                    type: string
+                  phone:
+                    description: 联系电话
+                    type: string
+                  position:
+                    description: 当前岗位
+                    type: string
+                  registeredAddress:
+                    description: 户籍地址
+                    type: string
+                  socialStatus:
+                    description: 社会面貌，如：中共党员、群众等
+                    type: string
+                required:
+                - name
+                type: object
+              certificates:
+                description: 资格证书列表
+                items:
+                  properties:
+                    attachmentUrl:
+                      description: 附件图片预览链接
+                      type: string
+                    certExpiry:
+                      description: 有效期
+                      type: string
+                    certNo:
+                      description: 证书编号
+                      type: string
+                    name:
+                      description: 证书名称
+                      type: string
+                    obtainDate:
+                      description: 获取时间，格式：YYYY-MM
+                      type: string
+                  type: object
+                type: array
+              education:
+                description: 教育经历列表
+                items:
+                  properties:
+                    educationLevel:
+                      description: 提取第一学历/最高学历，如：本科、专科
+                      type: string
+                    endDate:
+                      description: 结束时间，格式：YYYY-MM
+                      type: string
+                    major:
+                      description: 专业
+                      type: string
+                    schoolName:
+                      description: 学校名称
+                      type: string
+                    startDate:
+                      description: 开始时间，格式：YYYY-MM
+                      type: string
+                  type: object
+                type: array
+              laborContracts:
+                description: 劳动合同信息列表
+                items:
+                  properties:
+                    contractTerm:
+                      description: 合同期限
+                      type: string
+                    endDate:
+                      description: 合同结束日期，格式：YYYY-MM-DD
+                      type: string
+                    signStatus:
+                      description: 签署情况，如：首签、第一次续签
+                      type: string
+                    startDate:
+                      description: 合同开始日期，格式：YYYY-MM-DD
+                      type: string
+                  type: object
+                type: array
+              onboardingDocuments:
+                description: 入职材料列表
+                items:
+                  additionalProperties: false
+                  properties:
+                    documentName:
+                      description: 材料名称
+                      type: string
+                    page:
+                      description: 入职材料页码
+                      type: number
+                  required: []
+                  type: object
+                type: array
+              salaryHistory:
+                description: 薪资调整情况列表
+                items:
+                  properties:
+                    effectiveDate:
+                      description: 生效时间，格式：YYYY-MM-DD
+                      type: string
+                    newBaseSalary:
+                      description: 现底薪或转正底薪
+                      type: number
+                    newPerformanceSalary:
+                      description: 现绩效或转正绩效
+                      type: number
+                    originalBaseSalary:
+                      description: 原底薪或试用期底薪
+                      type: number
+                    originalPerformanceSalary:
+                      description: 原绩效或试用期绩效
+                      type: number
+                    remark:
+                      description: 薪资调整备注
+                      type: string
+                  type: object
+                type: array
+              workExperience:
+                description: 工作经历列表
+                items:
+                  properties:
+                    companyName:
+                      description: 工作单位名称
+                      type: string
+                    endDate:
+                      description: 结束时间，格式：YYYY-MM
+                      type: string
+                    position:
+                      description: 担任岗位
+                      type: string
+                    startDate:
+                      description: 开始时间，格式：YYYY-MM
+                      type: string
+                  type: object
+                type: array
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 124
+      id: '1774928144783'
+      position:
+        x: 1623.3144136884223
+        y: 66.45705754105188
+      positionAbsolute:
+        x: 1623.3144136884223
+        y: 66.45705754105188
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: PDF file content to split into individual pages
+            ja_JP: PDF file content to split into individual pages
+            pt_BR: PDF file content to split into individual pages
+            zh_Hans: 要分割成单独页面的PDF文件内容
+          label:
+            en_US: PDF Content
+            ja_JP: PDF Content
+            pt_BR: PDF Content
+            zh_Hans: PDF 内容
+          llm_description: PDF file content in base64 encoded format or as a file
+            object
+          max: null
+          min: null
+          name: pdf_content
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: file
+        params:
+          pdf_content: ''
+        plugin_id: kalochin/pdf_process
+        plugin_unique_identifier: kalochin/pdf_process:1.0.0@052e5c10b080c86e949055c64575647737c2e14947b0b1bc87a44d1c6ed0f1de
+        provider_icon: /console/api/workspaces/current/plugin/icon?tenant_id=14c0f067-3abf-4b9b-a2df-1beed017d9da&filename=5d93e448e2a5ceca3b5e805eea91c7605ac2cd40a718f32bcf8a54666a800e84.svg
+        provider_id: kalochin/pdf_process/pdf_process
+        provider_name: kalochin/pdf_process/pdf_process
+        provider_type: builtin
+        selected: false
+        title: PDF 分割器
+        tool_configurations: {}
+        tool_description: 一个将PDF文件分割成单独页面的工具
+        tool_label: PDF 分割器
+        tool_name: pdf_splitter
+        tool_node_version: '2'
+        tool_parameters:
+          pdf_content:
+            type: variable
+            value:
+            - '1774573292634'
+            - file
+        type: tool
+      height: 52
+      id: '1776738891672'
+      position:
+        x: 342
+        y: 104
+      positionAbsolute:
+        x: 342
+        y: 104
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 259
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1776738891672'
+        - files
+        output_selector:
+        - '1776739167207'
+        - body
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1776738944555start
+        title: 迭代
+        type: iteration
+        width: 495
+      height: 259
+      id: '1776738944555'
+      position:
+        x: 684
+        y: 0
+      positionAbsolute:
+        x: 684
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 495
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1776738944555start
+      parentId: '1776738944555'
+      position:
+        x: 60
+        y: 106
+      positionAbsolute:
+        x: 744
+        y: 106
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - file:
+            - '1776738944555'
+            - item
+            id: key-value-153
+            key: page{{#1776738944555.index#}}
+            type: file
+            value: ''
+          - id: key-value-162
+            key: ''
+            type: text
+            value: ''
+          type: form-data
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1776738944555'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: OCR 接口请求
+        type: http-request
+        url: http://192.168.31.20:5000/ocr
+        variables: []
+      height: 139
+      id: '1776739167207'
+      parentId: '1776738944555'
+      position:
+        x: 184
+        y: 60
+      positionAbsolute:
+        x: 868
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import re\nimport json\n\ndef fix_encoding(text: str) -> str:\n\n \
+          \   if not text:\n        return \"\"\n    \n    # 修复 unicode 转义 (处理 \\\
+          u4f60\\u597d 类型)\n    try:\n        text = text.encode('utf-8').decode('unicode_escape')\n\
+          \    except Exception:\n        pass\n\n    # 修复 Latin-1 乱码\n    try:\n\
+          \        # 将错误识别的字符串还原为字节流，再用 utf-8 重新解码\n        test_text = text.encode('latin-1').decode('utf-8')\n\
+          \        if len(test_text) < len(text):\n            text = test_text\n\
+          \    except Exception:\n        pass\n        \n    return text\n\ndef clean_markdown_artifacts(text:\
+          \ str) -> str:\n    # 转换 HTML 表格为类 Markdown 格式\n    text = re.sub(r'</td>\\\
+          s*<td[^>]*>', ' | ', text)\n    text = re.sub(r'</th>\\s*<th[^>]*>', ' |\
+          \ ', text)\n    text = re.sub(r'</tr>\\s*<tr[^>]*>', '\\n', text)\n    #\
+          \ 移除所有 HTML 标签\n    text = re.sub(r'<[^>]+>', '', text)\n    # 移除图片路径/引用\n\
+          \    text = re.sub(r'!\\[.*?\\]\\(.*?\\)', '', text)\n    text = re.sub(r'img[^\
+          \ ]*?\\.(jpg|png|pdf)', '', text, flags=re.I)\n    return text\n\ndef main(ocr_text:\
+          \ str) -> dict:\n    # 结构解析\n    raw_data = ocr_text\n    \n    # 处理 Dify\
+          \ 传入的字符串形式的 List 或 Dict\n    if isinstance(raw_data, str):\n        raw_data\
+          \ = raw_data.strip()\n        if (raw_data.startswith('[') and raw_data.endswith(']'))\
+          \ or \\\n           (raw_data.startswith('{') and raw_data.endswith('}')):\n\
+          \            try:\n                raw_data = json.loads(raw_data)\n   \
+          \         except:\n                pass\n\n    # 提取内容并合并\n    extracted_parts\
+          \ = []\n    if isinstance(raw_data, list):\n        for item in raw_data:\n\
+          \            if isinstance(item, dict) and \"markdown\" in item:\n     \
+          \           extracted_parts.append(item[\"markdown\"])\n            else:\n\
+          \                extracted_parts.append(str(item))\n    elif isinstance(raw_data,\
+          \ dict):\n        if \"ocr_text\" in raw_data:\n            pages = raw_data[\"\
+          ocr_text\"]\n            extracted_parts = [p.get(\"markdown\", str(p))\
+          \ if isinstance(p, dict) else str(p) for p in pages]\n        elif \"markdown\"\
+          \ in raw_data:\n            extracted_parts = [raw_data[\"markdown\"]]\n\
+          \        else:\n            extracted_parts = [json.dumps(raw_data, ensure_ascii=False)]\n\
+          \    else:\n        extracted_parts = [str(raw_data)]\n\n    # 合并并统一换行符\n\
+          \    combined_text = \"\\n\".join(extracted_parts)\n\n    # 乱码修复\n    combined_text\
+          \ = combined_text.replace('\\\\n', '\\n').replace('\\\\\"', '\"')\n    fixed_text\
+          \ = fix_encoding(combined_text)\n\n    # 符号归一化\n    fixed_text = fixed_text.replace(\"\
+          ☑\", \"[x]\").replace(\"☐\", \"[ ]\").replace(\"â˜‘\", \"[x]\").replace(\"\
+          â˜\x90\", \"[ ]\")\n    # 清理 HTML 和噪声\n    fixed_text = clean_markdown_artifacts(fixed_text)\n\
+          \    # 移除 OCR 随机长字符串噪声\n    fixed_text = re.sub(r'[A-Za-z0-9]{30,}', '',\
+          \ fixed_text)\n    # 将所有连续的多个换行符替换为单个 \\n\n    fixed_text = re.sub(r'\\\
+          n\\s*\\n+', '\\n', fixed_text)\n    # 去除行首尾空格\n    fixed_text = \"\\n\"\
+          .join([line.strip() for line in fixed_text.split('\\n') if line.strip()])\n\
+          \    \n    return {\n        \"cleaned_text\": fixed_text.strip()\n    }"
+        code_language: python3
+        outputs:
+          cleaned_text:
+            children: null
+            type: string
+        selected: false
+        title: OCR 内容清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1776738944555'
+          - output
+          value_type: array[string]
+          variable: ocr_text
+      height: 52
+      id: '1776741701619'
+      position:
+        x: 1280.4285714285716
+        y: 96
+      positionAbsolute:
+        x: 1280.4285714285716
+        y: 96
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 125.26743012248699
+      y: 498.2541421309319
+      zoom: 0.816570331035275
+  rag_pipeline_variables: []

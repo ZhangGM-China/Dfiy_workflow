@@ -1,0 +1,599 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: HR / 招聘信息提取
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/minimax:0.0.14@38f89e65d3575f79514dfee49b93f858e8fb9301665a36aeffe800a248a48717
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1774573292634-source-1774846598867-target
+      source: '1774573292634'
+      sourceHandle: source
+      target: '1774846598867'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1774846598867-source-1774848310922-target
+      source: '1774846598867'
+      sourceHandle: source
+      target: '1774848310922'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1774848310922-source-1774928144783-target
+      source: '1774848310922'
+      sourceHandle: source
+      target: '1774928144783'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1774928144783-source-1774845336399-target
+      source: '1774928144783'
+      sourceHandle: source
+      target: '1774845336399'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 上传入职文件
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          default: ''
+          hint: ''
+          label: 招聘文件
+          options: []
+          placeholder: ''
+          required: true
+          type: file
+          variable: file
+      height: 109
+      id: '1774573292634'
+      position:
+        x: 0
+        y: 2
+      positionAbsolute:
+        x: 0
+        y: 2
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1774928144783'
+          - text
+          value_type: string
+          variable: text
+        selected: false
+        title: 输出
+        type: end
+      height: 89
+      id: '1774845336399'
+      position:
+        x: 1372
+        y: 23
+      positionAbsolute:
+        x: 1372
+        y: 23
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - file:
+            - '1774573292634'
+            - file
+            id: key-value-105
+            key: file
+            type: file
+            value: ''
+          - id: key-value-148
+            key: ''
+            type: text
+            value: ''
+          type: form-data
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: OCR 接口请求
+        type: http-request
+        url: http://192.168.31.20:5000/ocr
+        variables: []
+      height: 139
+      id: '1774846598867'
+      position:
+        x: 344.76846525824976
+        y: 1.3195079107728986
+      positionAbsolute:
+        x: 344.76846525824976
+        y: 1.3195079107728986
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import re\nimport json\n\ndef main(ocr_text: str) -> dict:\n    # 确保拿到的是字符串\n\
+          \    text = str(ocr_text) if ocr_text else \"\"\n    \n    # 1. 脱去 JSON\
+          \ 外壳（如果是 JSON 的话）\n    try:\n        data = json.loads(text)\n        if\
+          \ isinstance(data, dict) and \"markdown\" in data:\n            text = data[\"\
+          markdown\"]\n    except Exception:\n        pass # 不是 JSON 就按原样纯文本处理\n\n\
+          \    # 2. 清洗 HTML 表格标签\n    text = re.sub(r'</td>\\s*<td[^>]*>', ' | ',\
+          \ text)\n    text = re.sub(r'</tr>', '\\n', text)\n    text = re.sub(r'<[^>]+>',\
+          \ '', text)\n    \n    # 3. 压缩空白符\n    text = re.sub(r'[ \\t]+', ' ', text)\n\
+          \    text = re.sub(r'\\n+', '\\n', text)\n    \n    # 重点在这里：返回的字典 Key 必须和你在\
+          \ Dify 面板里填的变量名绝对一致！\n    return {\n        \"cleaned_text\": text.strip()\n\
+          \    }"
+        code_language: python3
+        desc: 将ocr识别的内容进行清洗，去除无用数据
+        outputs:
+          cleaned_text:
+            children: null
+            type: string
+        selected: false
+        title: OCR 结果清洗
+        type: code
+        variables:
+        - value_selector:
+          - '1774846598867'
+          - body
+          value_type: string
+          variable: ocr_text
+      height: 96
+      id: '1774848310922'
+      position:
+        x: 686
+        y: 44
+      positionAbsolute:
+        x: 686
+        y: 44
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: error
+        error_strategy: default-value
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: minimax-m2.7
+          provider: langgenius/minimax/minimax
+        prompt_template:
+        - id: 879a5277-ba79-4f1c-8274-2af44507f93b
+          role: system
+          text: '# Role
+
+            你是一个专业的 HR 数据处理和信息抽取专家。你的任务是阅读用 ocr 识别出来的非结构化的员工信息（包含：入职申请书、简历或档案文本），精准地从中提取出关健的员工信息，并将其严格转换为指定格式的
+            Markdown 数据。
+
+
+            # Rules
+
+            1. 严格遵循格式：输出必须是合法的 Markdown 格式，不要包含任何额外的解释性文本、问候语。
+
+            2. 处理缺失数据：如果源文本中缺失某项信息，请将其对应的值设置为 ''null''(对于字符串 / 数字 / 对象)或 []''(对于数组)。切勿自行编造，但可以根据相关性数据进行合理推测（例如：已有合同开始时间、合同年限，可以推测出合同结束时间）。
+
+            3. 数组字段提取：对于教育经历、工作经历、证书、职务变动、绩效、奖惩和公司活动记录，尽可能提取文本中提及的所有记录，并按时间顺序（从早到晚或从晚到早均可，保持一致)
+            排列在数组中。
+
+            4. 注意文本可能存在 OCR 识别错别字，请根据常识进行合理修正，有些文本 (如姓名、岗位等) 可能多次出现，但是因为 ocr 识别错误，前后可能不一致，请根据情况合理取值。
+
+            5. 电子邮箱字段请不要从OCR识别的文本中取值，而是取拼接值，拼接规则如下：''{员工姓名的全拼}@hengyu-health.com''
+
+            6. 劳动合同信息的来源：若ocr中存在【劳动合同】的文件，则从【劳动合同】中提取，若不存在【劳动合同】，可以从【录用通知】这个文件中提取，【录用通知】中的【入职日期】字段就是【合同开始时间】；【合同年限】字段就是【合同期限】。
+
+            7. 员工简历上的年龄可能有误，可以根据员工的出生日期合理推测并修正。
+
+
+            ## Output Format
+
+            必须按以下Markdown格式输出，若某板块无合适数据，字段回填null即可：
+
+            ''''''
+
+            1. 基础信息
+
+            - 姓名：[string, 员工姓名]
+
+            - 联系电话：[string, 联系电话]
+
+            - 年龄：[integer, 员工年龄]
+
+            - 出生日期：[string, 出生日期，格式：YYYY-MM-DD]
+
+            - 联系地址：[string, 联系地址]
+
+            - 部门：[string, 所属部门]
+
+            - 邮箱：[string, 电子邮箱]
+
+            - 紧急联系人：[string, 紧急联系人姓名]
+
+            - 紧急联系电话：[string, 紧急联系人电话]
+
+            - 紧急联系人关系：[string, 紧急联系人关系]
+
+            - 入职日期：[string, 入职日期，格式：YYYY-MM-DD]
+
+            - 身份证号：[string, 身份证号]
+
+            - 岗位：[string, 当前岗位]
+
+            - 户籍地址：[string, 户籍地址]
+
+            - 社会面貌：[string, 社会面貌，如：中共党员、群众等]
+
+
+            2. 资格证书
+
+            - 名称：[string, 证书名称]
+
+            - 获取时间：[string, 获取时间，格式：YYYY-MM-DD]
+
+            - 有效期：[string, 有效期]
+
+            - 证书编号：[string, 证书编号]
+
+            - 附件（图片预览）：[string, 附件图片预览链接]
+
+
+            3. 教育经历
+
+            - 学历：[string, 第一学历/最高学历，如：本科、专科]
+
+            - 学校名称：[string, 学校名称]
+
+            - 专业：[string, 专业]
+
+            - 开始时间：[string, 开始时间，格式：YYYY-MM]
+
+            - 结束时间：[string, 结束时间，格式：YYYY-MM]
+
+
+            4. 劳动合同信息
+
+            - 签署情况：[string, 签署情况，如：首签、第一次续签、第二次续签]
+
+            - 合同开始日期：[string, 合同开始日期，格式：YYYY-MM-DD]
+
+            - 合同结束日期：[string, 合同结束日期，格式：YYYY-MM-DD]
+
+            - 合同期限：[string, 合同期限]
+
+
+            5. 薪资情况
+
+            - 生效时间：[string, 生效时间，格式：YYYY-MM-DD]
+
+            - 现底薪：[number, 现底薪或转正底薪]
+
+            - 现绩效：[number, 现绩效或转正绩效]
+
+            - 原底薪：[number, 原底薪或试用期底薪]
+
+            - 原绩效：[number, 原绩效或试用期绩效]
+
+            - 备注：[string, 薪资调整备注]
+
+
+            6. 工作经历
+
+            - 工作单位：[string, 工作单位名称]
+
+            - 开始时间：[string, 开始时间，格式：YYYY-MM]
+
+            - 结束时间：[string, 结束时间，格式：YYYY-MM]
+
+            - 岗位：[string, 担任岗位]
+
+            '''''''
+        - id: 17dd4cc3-faa6-4962-9a0e-b2061e8f3d23
+          role: user
+          text: '以下是经过清洗后的ocr档案文本：
+
+            ''''''{{#1774848310922.cleaned_text#}}
+
+            ''''''
+
+            请提取并输出Markdown'
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              basicInfo:
+                description: 员工基础信息
+                properties:
+                  age:
+                    description: 员工年龄
+                    type: integer
+                  birthDate:
+                    description: 出生日期，格式：YYYY-MM-DD
+                    type: string
+                  contactAddress:
+                    description: 联系地址
+                    type: string
+                  department:
+                    description: 所属部门
+                    type: string
+                  email:
+                    description: 电子邮箱
+                    type: string
+                  emergencyContact:
+                    description: 紧急联系人信息
+                    properties:
+                      name:
+                        description: 紧急联系人姓名
+                        type: string
+                      phone:
+                        description: 紧急联系人电话
+                        type: string
+                      relation:
+                        description: 紧急联系人关系
+                        type: string
+                    type: object
+                  hireDate:
+                    description: 入职日期，格式：YYYY-MM-DD
+                    type: string
+                  idCardNo:
+                    description: 身份证号
+                    type: string
+                  name:
+                    description: 员工姓名
+                    type: string
+                  phone:
+                    description: 联系电话
+                    type: string
+                  position:
+                    description: 当前岗位
+                    type: string
+                  registeredAddress:
+                    description: 户籍地址
+                    type: string
+                  socialStatus:
+                    description: 社会面貌，如：中共党员、群众等
+                    type: string
+                required:
+                - name
+                - phone
+                type: object
+              certificates:
+                description: 资格证书列表
+                items:
+                  properties:
+                    attachmentUrl:
+                      description: 附件图片预览链接
+                      type: string
+                    certExpiry:
+                      description: 有效期
+                      type: string
+                    certNo:
+                      description: 证书编号
+                      type: string
+                    name:
+                      description: 证书名称
+                      type: string
+                    obtainDate:
+                      description: 获取时间，格式：YYYY-MM-DD
+                      type: string
+                  type: object
+                type: array
+              education:
+                description: 教育经历列表
+                items:
+                  properties:
+                    educationLevel:
+                      description: 学历，如：第一学历、最高学历、本科
+                      type: string
+                    endDate:
+                      description: 结束时间，格式：YYYY-MM-DD
+                      type: string
+                    major:
+                      description: 专业
+                      type: string
+                    schoolName:
+                      description: 学校名称
+                      type: string
+                    startDate:
+                      description: 开始时间，格式：YYYY-MM-DD
+                      type: string
+                  type: object
+                type: array
+              laborContracts:
+                description: 劳动合同信息列表
+                items:
+                  properties:
+                    contractTerm:
+                      description: 合同期限
+                      type: string
+                    endDate:
+                      description: 合同结束日期，格式：YYYY-MM-DD
+                      type: string
+                    signStatus:
+                      description: 签署情况，如：首签、第一次续签
+                      type: string
+                    startDate:
+                      description: 合同开始日期，格式：YYYY-MM-DD
+                      type: string
+                  type: object
+                type: array
+              salaryHistory:
+                description: 薪资调整情况列表
+                items:
+                  properties:
+                    effectiveDate:
+                      description: 生效时间，格式：YYYY-MM-DD
+                      type: string
+                    newBaseSalary:
+                      description: 现底薪或转正底薪
+                      type: number
+                    newPerformanceSalary:
+                      description: 现绩效或转正绩效
+                      type: number
+                    originalBaseSalary:
+                      description: 原底薪或试用期底薪
+                      type: number
+                    originalPerformanceSalary:
+                      description: 原绩效或试用期绩效
+                      type: number
+                    remark:
+                      description: 薪资调整备注
+                      type: string
+                  type: object
+                type: array
+              workExperience:
+                description: 工作经历列表
+                items:
+                  properties:
+                    companyName:
+                      description: 工作单位名称
+                      type: string
+                    endDate:
+                      description: 结束时间，格式：YYYY-MM-DD
+                      type: string
+                    position:
+                      description: 担任岗位
+                      type: string
+                    startDate:
+                      description: 开始时间，格式：YYYY-MM-DD
+                      type: string
+                  type: object
+                type: array
+            required:
+            - basicInfo
+            type: object
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 124
+      id: '1774928144783'
+      position:
+        x: 1022.2568240476943
+        y: 44
+      positionAbsolute:
+        x: 1022.2568240476943
+        y: 44
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 206.6522990479184
+      y: 346.03786137209767
+      zoom: 0.8441407898907034
+  rag_pipeline_variables: []
